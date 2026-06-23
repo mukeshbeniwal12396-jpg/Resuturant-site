@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Traditional Restaurant - Authentic flavors, warm hospitality, unforgettable dining experience.">
+    <meta name="theme-color" content="#8B4513">
+    <title>Traditional Restaurant - Home Style Dining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           TRADITIONAL RESTAURANT - MENU FIRST DESIGN
+           ============================================ */
+        :root {
+            --primary: #C41E3A;
+            --primary-dark: #8B0000;
+            --primary-light: #FF6B6B;
+            --secondary: #D4A574;
+            --secondary-light: #F5DEB3;
+            --accent: #228B22;
+            --accent-orange: #FF6B35;
+            --bg-cream: #FFF8F0;
+            --bg-white: #FFFFFF;
+            --bg-card: #FFFAF5;
+            --bg-menu-highlight: #FFF5E6;
+            --text-dark: #2C1810;
+            --text-medium: #5D4037;
+            --text-light: #8D6E63;
+            --text-muted: #A1887F;
+            --border: #E8D5C4;
+            --border-light: #F5E6D3;
+            --shadow: 0 4px 20px rgba(139, 69, 19, 0.15);
+            --shadow-sm: 0 2px 10px rgba(139, 69, 19, 0.1);
+            --shadow-menu: 0 8px 30px rgba(196, 30, 58, 0.15);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s ease;
+            --font-display: 'Merriweather', serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 60px 0; }
+        .text-center { text-align: center; }
+
+        /* Loading */
+        .loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-cream); display: flex; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .loading-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loading-spinner {
+            width: 50px; height: 50px; border: 4px solid var(--border);
+            border-top-color: var(--primary); border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .loading-text { margin-top: 16px; color: var(--text-light); font-size: 0.95rem; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Navigation - Menu link highlighted */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: var(--bg-white); border-bottom: 2px solid var(--border);
+            padding: 12px 0; transition: var(--transition);
+        }
+        .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+        .logo {
+            display: flex; align-items: center; gap: 10px;
+            font-family: var(--font-display); font-size: 1.5rem; font-weight: 900;
+            color: var(--primary);
+        }
+        .logo-icon {
+            width: 42px; height: 42px; background: var(--primary);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.1rem;
+        }
+        .nav-links { display: flex; align-items: center; gap: 28px; }
+        .nav-links a {
+            font-size: 0.95rem; font-weight: 600; color: var(--text-medium);
+            transition: var(--transition); position: relative; padding: 4px 0;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: var(--transition);
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-menu-highlight {
+            background: var(--primary); color: white !important; padding: 8px 20px;
+            border-radius: 25px; font-weight: 700 !important; transition: var(--transition);
+            animation: pulse-soft 2s infinite;
+        }
+        .nav-menu-highlight:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .nav-menu-highlight::after { display: none !important; }
+        @keyframes pulse-soft { 0%,100% { box-shadow: 0 0 0 0 rgba(196,30,58,0.4); } 50% { box-shadow: 0 0 0 8px rgba(196,30,58,0); } }
+        .nav-cta {
+            background: var(--accent); color: white !important; padding: 10px 24px;
+            border-radius: 25px; font-weight: 700 !important; transition: var(--transition);
+        }
+        .nav-cta:hover { background: #1B5E20; transform: translateY(-2px); }
+        .nav-cta::after { display: none !important; }
+        .mobile-menu-btn { display: none; font-size: 1.5rem; color: var(--text-dark); }
+        .mobile-nav { display: none; position: fixed; top: 0; right: -100%; width: 80%; max-width: 300px;
+            height: 100vh; background: var(--bg-white); z-index: 1001; padding: 80px 24px 24px;
+            transition: right 0.3s ease; box-shadow: -5px 0 20px rgba(0,0,0,0.1); border-left: 2px solid var(--border); }
+        .mobile-nav.open { right: 0; }
+        .mobile-nav a { display: block; padding: 14px 0; font-size: 1.1rem; font-weight: 600;
+            color: var(--text-medium); border-bottom: 1px solid var(--border-light); transition: var(--transition); }
+        .mobile-nav a:hover { color: var(--primary); }
+        .mobile-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); z-index: 1000; opacity: 0; transition: opacity 0.3s ease; }
+        .mobile-overlay.show { display: block; opacity: 1; }
+
+        /* Hero - Compact, leads to menu */
+        .hero {
+            min-height: 60vh; display: flex; align-items: center; padding: 100px 0 40px;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFEDD5 50%, #FFE4C4 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C41E3A' fill-opacity='0.03'%3E%3Cpath d='M40 0L0 40h20L40 20l20 20h20L40 0zM40 80L0 40h20l20 20 20-20h20L40 80z'/%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.6;
+        }
+        .hero .container { position: relative; z-index: 1; text-align: center; max-width: 700px; }
+        .hero-content { animation: fadeInUp 0.8s ease; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(196, 30, 58, 0.1); border: 1px solid rgba(196, 30, 58, 0.2);
+            color: var(--primary); padding: 8px 18px; border-radius: 25px;
+            font-size: 0.85rem; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .hero-title {
+            font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 900; line-height: 1.15; color: var(--text-dark); margin-bottom: 16px;
+        }
+        .hero-title span { color: var(--primary); }
+        .hero-desc { font-size: 1.05rem; color: var(--text-medium); margin-bottom: 28px; }
+        .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px;
+            border-radius: 30px; font-size: 0.95rem; font-weight: 700; transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        .btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: var(--shadow); }
+        .btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-whatsapp { background: #25D366; color: white; border-color: #25D366; }
+        .btn-whatsapp:hover { background: #128C7E; transform: translateY(-2px); }
+        .btn-large { padding: 16px 36px; font-size: 1.1rem; }
+
+        /* MENU SECTION - PRIMARY FOCUS */
+        .menu-section {
+            background: linear-gradient(180deg, var(--bg-menu-highlight) 0%, var(--bg-cream) 100%);
+            border-top: 4px solid var(--primary);
+            border-bottom: 4px solid var(--primary);
+            padding: 80px 0;
+            position: relative;
+        }
+        .menu-section::before {
+            content: '🍽️ OUR MENU'; position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+            background: var(--primary); color: white; padding: 8px 30px; border-radius: 25px;
+            font-size: 0.9rem; font-weight: 700; letter-spacing: 2px;
+        }
+        .menu-section-header {
+            text-align: center; margin-bottom: 50px;
+        }
+        .menu-section-title {
+            font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 900; color: var(--text-dark); margin-bottom: 12px;
+        }
+        .menu-section-title span { color: var(--primary); }
+        .menu-section-subtitle {
+            color: var(--text-light); font-size: 1.1rem; max-width: 500px; margin: 0 auto;
+        }
+        .menu-section-stats {
+            display: flex; justify-content: center; gap: 40px; margin-top: 25px; flex-wrap: wrap;
+        }
+        .menu-stat {
+            text-align: center; background: var(--bg-white); border: 2px solid var(--border);
+            border-radius: var(--radius); padding: 15px 25px; min-width: 120px;
+        }
+        .menu-stat-number { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+        .menu-stat-label { font-size: 0.8rem; color: var(--text-light); font-weight: 600; }
+
+        /* Menu Tabs - Bigger, more prominent */
+        .menu-tabs {
+            display: flex; gap: 12px; margin-bottom: 40px; overflow-x: auto; padding-bottom: 10px;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none; justify-content: center; flex-wrap: wrap;
+        }
+        .menu-tabs::-webkit-scrollbar { display: none; }
+        .menu-tab {
+            padding: 12px 26px; border-radius: 30px; font-size: 1rem; font-weight: 700;
+            color: var(--text-medium); background: var(--bg-white); border: 2px solid var(--border);
+            white-space: nowrap; transition: var(--transition); cursor: pointer;
+        }
+        .menu-tab:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+        .menu-tab.active {
+            background: var(--primary); color: white; border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3); transform: translateY(-2px);
+        }
+
+        /* Menu Grid - Larger cards */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+        .menu-item {
+            background: var(--bg-white); border: 2px solid var(--border); border-radius: var(--radius);
+            padding: 24px; transition: var(--transition); position: relative; overflow: hidden;
+        }
+        .menu-item:hover {
+            transform: translateY(-6px); box-shadow: var(--shadow-menu); border-color: var(--primary);
+        }
+        .menu-item::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary)); transform: scaleX(0);
+            transform-origin: left; transition: var(--transition);
+        }
+        .menu-item:hover::before { transform: scaleX(1); }
+        .menu-item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .menu-item-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; color: var(--text-dark); flex: 1; }
+        .menu-item-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 15px;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .badge-veg { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+        .badge-nonveg { background: #FFEBEE; color: #C62828; border: 1px solid #EF9A9A; }
+        .badge-popular { background: #FFF3E0; color: #E65100; border: 1px solid #FFCC80; }
+        .badge-bestseller { background: #FCE4EC; color: #C2185B; border: 1px solid #F48FB1; }
+        .badge-new { background: #E3F2FD; color: #1565C0; border: 1px solid #90CAF9; }
+        .menu-item-desc { font-size: 0.95rem; color: var(--text-light); line-height: 1.6; margin-bottom: 16px; }
+        .menu-item-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 2px dashed var(--border-light); }
+        .menu-item-price { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+        .menu-item-price .currency { font-size: 1.1rem; font-weight: 700; }
+        .menu-item-actions { display: flex; gap: 10px; }
+        .menu-btn { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; transition: var(--transition); }
+        .menu-btn-add { background: var(--primary); color: white; }
+        .menu-btn-add:hover { background: var(--primary-dark); transform: scale(1.1); }
+        .menu-btn-info { background: var(--bg-cream); color: var(--text-medium); border: 2px solid var(--border); }
+        .menu-btn-info:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Quick Order Banner */
+        .quick-order-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--radius); padding: 30px; text-align: center;
+            margin: 40px auto 0; max-width: 600px; color: white;
+        }
+        .quick-order-banner h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 8px; }
+        .quick-order-banner p { font-size: 0.95rem; opacity: 0.9; margin-bottom: 16px; }
+        .quick-order-btn {
+            display: inline-flex; align-items: center; gap: 8px; background: white; color: var(--primary);
+            padding: 12px 28px; border-radius: 30px; font-weight: 700; font-size: 1rem;
+            transition: var(--transition);
+        }
+        .quick-order-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+        /* Live Offer Banner */
+        .live-offer-banner {
+            background: linear-gradient(135deg, #FFF3E0, #FFE8D6);
+            border: 2px solid var(--secondary); border-radius: var(--radius);
+            padding: 16px 24px; margin-bottom: 30px;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px; animation: fadeInUp 0.6s ease;
+        }
+        .live-offer-content { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .live-offer-icon { width: 42px; height: 42px; background: var(--primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: white; }
+        .live-offer-text { font-weight: 700; font-size: 1rem; color: var(--text-dark); }
+        .live-offer-text span { color: var(--text-light); font-size: 0.85rem; font-weight: 400; }
+        .live-offer-btn { background: var(--primary); color: white; padding: 8px 20px; border-radius: 20px;
+            font-size: 0.85rem; font-weight: 700; transition: var(--transition); }
+        .live-offer-btn:hover { background: var(--primary-dark); }
+
+        /* Section Headers */
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--primary); margin-bottom: 10px;
+        }
+        .section-title {
+            font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900; color: var(--text-dark); margin-bottom: 12px;
+        }
+        .section-subtitle { color: var(--text-light); font-size: 1.05rem; max-width: 550px; margin: 0 auto; }
+
+        /* About Section */
+        .about { background: var(--bg-white); border-top: 3px solid var(--border); border-bottom: 3px solid var(--border); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-image {
+            background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+            border-radius: var(--radius); padding: 40px; text-align: center;
+            border: 3px solid var(--border);
+        }
+        .about-image i { font-size: 6rem; color: var(--primary); opacity: 0.8; }
+        .about-image h3 { font-family: var(--font-display); font-size: 1.5rem; color: var(--text-dark); margin-top: 16px; }
+        .about-content h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 900; color: var(--text-dark); margin-bottom: 16px; }
+        .about-content p { color: var(--text-medium); line-height: 1.8; margin-bottom: 24px; }
+        .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .feature-box {
+            background: var(--bg-card); border: 2px solid var(--border-light); border-radius: var(--radius-sm);
+            padding: 18px; display: flex; align-items: flex-start; gap: 12px; transition: var(--transition);
+        }
+        .feature-box:hover { border-color: var(--secondary); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+        .feature-icon { width: 44px; height: 44px; min-width: 44px; background: var(--primary); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; }
+        .feature-text h4 { font-size: 0.95rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+        .feature-text p { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; margin: 0; }
+
+        /* Offers Section */
+        .offers { background: var(--bg-cream); }
+        .offers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+        .offer-card {
+            background: var(--bg-white); border: 2px solid var(--border); border-radius: var(--radius);
+            overflow: hidden; transition: var(--transition); position: relative;
+        }
+        .offer-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--secondary); }
+        .offer-card.featured { border-color: var(--primary); box-shadow: 0 0 30px rgba(196, 30, 58, 0.1); }
+        .offer-card.featured::before {
+            content: 'FEATURED'; position: absolute; top: 14px; right: -28px;
+            background: var(--primary); color: white; padding: 4px 35px; font-size: 0.65rem;
+            font-weight: 900; transform: rotate(45deg); z-index: 2; letter-spacing: 1px;
+        }
+        .offer-header { padding: 22px 22px 0; }
+        .offer-badges { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+        .badge-limited { background: #F3E5F5; color: #7B1FA2; border: 1px solid #CE93D8; }
+        .badge-hot { background: #FFEBEE; color: #C62828; border: 1px solid #EF9A9A; animation: pulse 2s infinite; }
+        .badge-bestdeal { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .offer-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; color: var(--text-dark); margin-bottom: 6px; }
+        .offer-desc { font-size: 0.9rem; color: var(--text-light); line-height: 1.5; }
+        .offer-body { padding: 14px 22px; }
+        .offer-details { display: flex; flex-direction: column; gap: 6px; }
+        .offer-detail { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-light); }
+        .offer-detail i { color: var(--primary); width: 18px; }
+        .offer-footer { padding: 14px 22px 22px; display: flex; justify-content: space-between; align-items: center; border-top: 2px dashed var(--border-light); }
+        .offer-price { font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+        .offer-price .old-price { font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; margin-left: 8px; }
+        .offer-btn { background: var(--primary); color: white; padding: 10px 22px; border-radius: 25px;
+            font-size: 0.85rem; font-weight: 700; transition: var(--transition); }
+        .offer-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        /* Announcements */
+        .announcements { background: var(--bg-white); border-top: 3px solid var(--border); }
+        .announcements-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+        .announcement-card {
+            background: var(--bg-card); border: 2px solid var(--border); border-radius: var(--radius-sm);
+            padding: 22px; transition: var(--transition); position: relative; overflow: hidden;
+        }
+        .announcement-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); border-color: var(--secondary); }
+        .announcement-card::before {
+            content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%;
+            background: var(--primary); transform: scaleY(0); transform-origin: top; transition: var(--transition);
+        }
+        .announcement-card:hover::before { transform: scaleY(1); }
+        .announcement-type { display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+            color: var(--primary); margin-bottom: 10px; }
+        .announcement-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+        .announcement-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.5; margin-bottom: 10px; }
+        .announcement-date { font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+
+        /* Contact Section */
+        .contact { background: var(--bg-cream); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+        .contact-info { display: flex; flex-direction: column; gap: 18px; }
+        .contact-card {
+            background: var(--bg-white); border: 2px solid var(--border); border-radius: var(--radius-sm);
+            padding: 18px; display: flex; align-items: flex-start; gap: 14px; transition: var(--transition);
+        }
+        .contact-card:hover { border-color: var(--secondary); transform: translateX(4px); }
+        .contact-icon { width: 48px; height: 48px; min-width: 48px; background: var(--primary); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: white; }
+        .contact-text h4 { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+        .contact-text p, .contact-text a { font-size: 0.9rem; color: var(--text-light); transition: var(--transition); }
+        .contact-text a:hover { color: var(--primary); }
+        .contact-hours { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+        .hour-row { display: flex; justify-content: space-between; font-size: 0.8rem; padding: 4px 0; border-bottom: 1px dashed var(--border-light); }
+        .hour-day { color: var(--text-light); }
+        .hour-time { color: var(--primary); font-weight: 700; }
+        .contact-map { background: var(--bg-white); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; height: 100%; min-height: 350px; }
+        .contact-map iframe { width: 100%; height: 100%; min-height: 350px; border: none; }
+        .contact-cta { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+
+        /* Footer */
+        .footer { background: var(--text-dark); color: white; padding: 50px 0 25px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 35px; margin-bottom: 35px; }
+        .footer-brand .logo { color: var(--secondary); margin-bottom: 14px; }
+        .footer-brand p { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 18px; }
+        .footer-social { display: flex; gap: 10px; }
+        .social-link { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.8); font-size: 1rem; transition: var(--transition); }
+        .social-link:hover { background: var(--primary); color: white; border-color: var(--primary); transform: translateY(-3px); }
+        .footer-title { font-size: 1rem; font-weight: 700; margin-bottom: 18px; color: var(--secondary); }
+        .footer-links a { display: block; font-size: 0.9rem; color: rgba(255,255,255,0.7); padding: 6px 0; transition: var(--transition); }
+        .footer-links a:hover { color: var(--secondary); padding-left: 6px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+        /* Scroll Top */
+        .scroll-top { position: fixed; bottom: 25px; right: 25px; width: 45px; height: 45px;
+            background: var(--primary); color: white; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3); opacity: 0; visibility: hidden;
+            transform: translateY(20px); transition: var(--transition); z-index: 999; }
+        .scroll-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .scroll-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.5s ease, transform 0.5s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .menu-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .mobile-nav { display: block; }
+            .section-padding { padding: 45px 0; }
+            .menu-section { padding: 60px 0; }
+            .hero { padding: 90px 0 40px; }
+            .about-features { grid-template-columns: 1fr; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .offers-grid { grid-template-columns: 1fr; }
+            .announcements-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 25px; }
+            .contact-hours { grid-template-columns: 1fr; }
+            .live-offer-banner { flex-direction: column; text-align: center; }
+            .menu-section-stats { gap: 15px; }
+            .menu-stat { min-width: 100px; padding: 12px 18px; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .hero-title { font-size: 1.8rem; }
+            .btn { padding: 12px 22px; font-size: 0.85rem; }
+            .menu-item { padding: 18px; }
+            .menu-item-name { font-size: 1.1rem; }
+            .offer-card { padding: 0; }
+            .offer-header, .offer-body, .offer-footer { padding-left: 16px; padding-right: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading your dining experience...</p>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#home" class="logo">
+                <div class="logo-icon"><i class="fas fa-utensils"></i></div>
+                <span id="navBrandName">Our Restaurant</span>
+            </a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu" class="nav-menu-highlight">📋 Menu</a>
+                <a href="#offers">Offers</a>
+                <a href="#announcements">News</a>
+                <a href="#contact">Contact</a>
+                <a href="#menu" class="nav-cta">Order Now</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu" style="color: var(--primary); font-weight: 700;">📋 Menu</a>
+        <a href="#offers">Offers</a>
+        <a href="#announcements">News</a>
+        <a href="#contact">Contact</a>
+        <a href="#menu" style="color: var(--accent); font-weight: 700;">Order Now</a>
+    </div>
+
+    <!-- Compact Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span id="heroBadgeText">Since 2015</span>
+                </div>
+                <h1 class="hero-title">Authentic Taste, <span>Homemade</span> With Love</h1>
+                <p class="hero-desc" id="heroDesc">Serving traditional recipes passed down through generations. Fresh ingredients, authentic spices, and the warmth of home in every dish.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary btn-large"><i class="fas fa-book-open"></i> Explore Our Menu</a>
+                    <a href="#" class="btn btn-whatsapp" id="heroWhatsAppBtn"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION - PRIMARY FOCUS -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="menu-section-header reveal">
+                <div class="section-label"><i class="fas fa-utensils"></i> Our Menu</div>
+                <h2 class="menu-section-title">Delicious <span>Creations</span></h2>
+                <p class="menu-section-subtitle">Explore our carefully curated menu featuring traditional flavors from around the world</p>
+                <div class="menu-section-stats">
+                    <div class="menu-stat"><div class="menu-stat-number" id="menuCount">50+</div><div class="menu-stat-label">Menu Items</div></div>
+                    <div class="menu-stat"><div class="menu-stat-number">8</div><div class="menu-stat-label">Categories</div></div>
+                    <div class="menu-stat"><div class="menu-stat-number">Veg</div><div class="menu-stat-label">& Non-Veg</div></div>
+                    <div class="menu-stat"><div class="menu-stat-number">Fresh</div><div class="menu-stat-label">Daily</div></div>
+                </div>
+            </div>
+
+            <div id="menuOfferBanner" style="display:none; margin-bottom:25px;"></div>
+
+            <div class="menu-tabs reveal" id="menuTabs">
+                <button class="menu-tab active" data-category="all">All Items</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <div class="error-message" id="menuError" style="display:none; grid-column:1/-1; text-align:center; padding:30px; color:var(--text-light);">
+                    <i class="fas fa-exclamation-circle" style="font-size:2rem; color:var(--primary); margin-bottom:10px;"></i><br>
+                    Unable to load menu. Please check your connection.
+                </div>
+            </div>
+
+            <div class="quick-order-banner reveal">
+                <h3><i class="fas fa-phone"></i> Can't decide? Order directly!</h3>
+                <p>Call us or WhatsApp your order and we'll prepare it fresh for you.</p>
+                <a href="#" class="quick-order-btn" id="quickOrderBtn"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offers section-padding" id="offers">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label"><i class="fas fa-tag"></i> Special Deals</div>
+                <h2 class="section-title">Today's Offers</h2>
+                <p class="section-subtitle">Exclusive deals and limited-time offers you don't want to miss</p>
+            </div>
+            <div id="offersBanner" style="display:none; margin-bottom:25px;"></div>
+            <div class="offers-grid" id="offersGrid">
+                <div class="error-message" id="offersError" style="display:none; grid-column:1/-1; text-align:center; padding:30px; color:var(--text-light);">
+                    <i class="fas fa-exclamation-circle" style="font-size:2rem; color:var(--primary); margin-bottom:10px;"></i><br>
+                    Unable to load offers. Please check your connection.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section-padding" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <i class="fas fa-hat-chef"></i>
+                    <h3>Family Recipes Since 2015</h3>
+                </div>
+                <div class="about-content reveal">
+                    <div class="section-header" style="text-align:left; margin-bottom:20px;">
+                        <div class="section-label"><i class="fas fa-heart"></i> Our Story</div>
+                        <h2 class="section-title" style="text-align:left;">Where Tradition Meets Taste</h2>
+                    </div>
+                    <p id="aboutStory">We started with a simple dream — to bring the authentic flavors of home cooking to every table. Our recipes have been passed down through generations, using only the freshest ingredients and traditional cooking methods.</p>
+                    <div class="about-features">
+                        <div class="feature-box">
+                            <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                            <div class="feature-text"><h4>Fresh Daily</h4><p>Ingredients sourced from local farms every morning</p></div>
+                        </div>
+                        <div class="feature-box">
+                            <div class="feature-icon"><i class="fas fa-fire"></i></div>
+                            <div class="feature-text"><h4>Traditional Cooking</h4><p>Authentic recipes cooked the old-fashioned way</p></div>
+                        </div>
+                        <div class="feature-box">
+                            <div class="feature-icon"><i class="fas fa-award"></i></div>
+                            <div class="feature-text"><h4>Quality Assured</h4><p>Every dish checked for taste and hygiene</p></div>
+                        </div>
+                        <div class="feature-box">
+                            <div class="feature-icon"><i class="fas fa-smile"></i></div>
+                            <div class="feature-text"><h4>Happy Customers</h4><p>Over 10,000 satisfied diners and counting</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Announcements -->
+    <section class="announcements section-padding" id="announcements">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label"><i class="fas fa-bullhorn"></i> Updates</div>
+                <h2 class="section-title">Latest News</h2>
+                <p class="section-subtitle">Stay updated with our latest announcements and events</p>
+            </div>
+            <div class="announcements-grid" id="announcementsGrid">
+                <div class="error-message" id="announcementsError" style="display:none; grid-column:1/-1; text-align:center; padding:30px; color:var(--text-light);">
+                    <i class="fas fa-exclamation-circle" style="font-size:2rem; color:var(--primary); margin-bottom:10px;"></i><br>
+                    Unable to load announcements.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section-padding" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label"><i class="fas fa-phone"></i> Get in Touch</div>
+                <h2 class="section-title">Visit Us Today</h2>
+                <p class="section-subtitle">We'd love to hear from you. Drop by or reach out anytime.</p>
+            </div>
+            <div class="contact-grid reveal">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="contact-text"><h4>Phone</h4><a href="tel:+911234567890" id="contactPhone">+91 12345 67890</a></div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon" style="background:#25D366;"><i class="fab fa-whatsapp"></i></div>
+                        <div class="contact-text">
+                            <h4>WhatsApp</h4>
+                            <a href="https://wa.me/911234567890" target="_blank" id="contactWhatsApp">+91 12345 67890</a>
+                            <div class="contact-cta">
+                                <a href="https://wa.me/911234567890" target="_blank" class="btn btn-whatsapp" style="padding:8px 16px; font-size:0.8rem;"><i class="fab fa-whatsapp"></i> Chat Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-text"><h4>Email</h4><a href="mailto:hello@restaurant.com" id="contactEmail">hello@restaurant.com</a></div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-text"><h4>Address</h4><p id="contactAddress">123 Food Street, City - 123456</p></div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div class="contact-text">
+                            <h4>Opening Hours</h4>
+                            <div class="contact-hours" id="contactHours">
+                                <div class="hour-row"><span class="hour-day">Mon - Fri</span><span class="hour-time">10:00 AM - 10:00 PM</span></div>
+                                <div class="hour-row"><span class="hour-day">Sat - Sun</span><span class="hour-time">9:00 AM - 11:00 PM</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe id="contactMap" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.0!2d77.1!3d28.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!5e0!3m2!1sen!2sin!4v1234567890!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Restaurant Location"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo"><div class="logo-icon"><i class="fas fa-utensils"></i></div><span id="footerBrandName">Our Restaurant</span></a>
+                    <p id="footerAbout">Serving authentic traditional food with love and care since 2015. Every meal is a celebration of flavor and tradition.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook" id="socialFacebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram" id="socialInstagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter" id="socialTwitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube" id="socialYouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#home">Home</a><a href="#about">About Us</a><a href="#menu">Our Menu</a><a href="#offers">Special Offers</a><a href="#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-links-col">
+                    <h4 class="footer-title">Menu</h4>
+                    <div class="footer-links">
+                        <a href="#menu">Starters</a><a href="#menu">Main Course</a><a href="#menu">Burgers & Pizza</a><a href="#menu">Beverages</a><a href="#menu">Desserts</a>
+                    </div>
+                </div>
+                <div class="footer-links-col">
+                    <h4 class="footer-title">Support</h4>
+                    <div class="footer-links">
+                        <a href="#contact">Help Center</a><a href="#contact">Order Status</a><a href="#contact">Privacy Policy</a><a href="#contact">Terms</a><a href="#contact">Feedback</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p id="footerCopyright">&copy; 2024 Our Restaurant. All rights reserved.</p>
+                <p>Made with <i class="fas fa-heart" style="color:var(--primary);"></i> for food lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+
+/**
+ * ============================================
+ * RESTAURANT WEBSITE - DYNAMIC DATA ENGINE
+ * ============================================
+ * Fetches all content from Google Sheets via Google Apps Script Web App
+ * All content updates happen automatically when the Google Sheet changes
+ */
+
+// Configuration - Replace with your actual deployed Apps Script URL
+const CONFIG = {
+    // IMPORTANT: Replace this with your deployed Google Apps Script Web App URL
+    API_URL: 'https://script.google.com/macros/s/AKfycbzfv4eK2ANk5tQoLIOfsvnigGhsUnbY5qEloc-AwEIeKgj2cfC4s5VC28rdj4zr4fFK/exec',
+
+    // Cache duration in milliseconds (5 minutes)
+    CACHE_DURATION: 5 * 60 * 1000,
+
+    // Fallback data if API fails (demo data)
+    USE_FALLBACK: true
+};
+
+// Global state
+let appData = null;
+let lastFetchTime = 0;
+let currentCategory = 'all';
+
+/**
+ * ============================================
+ * DATA FETCHING - Google Sheets Integration
+ * ============================================
+ */
+
+async function fetchData() {
+    const now = Date.now();
+
+    // Return cached data if fresh
+    if (appData && (now - lastFetchTime) < CONFIG.CACHE_DURATION) {
+        return appData;
+    }
+
+    try {
+        // Show loading state
+        document.getElementById('loadingOverlay').classList.remove('hidden');
+
+        // Fetch from Google Apps Script Web App
+        const response = await fetch(CONFIG.API_URL + '?action=all', {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+
+        const data = await response.json();
+
+        // Validate data structure
+        if (data.error) {
+            throw new Error(data.error);
+        }
+
+        appData = data;
+        lastFetchTime = now;
+
+        // Hide loading
+        document.getElementById('loadingOverlay').classList.add('hidden');
+
+        return data;
+
+    } catch (error) {
+        console.error('Error fetching data:', error);
+
+        if (CONFIG.USE_FALLBACK) {
+            console.log('Using fallback data...');
+            appData = getFallbackData();
+            lastFetchTime = now;
+        }
+
+        document.getElementById('loadingOverlay').classList.add('hidden');
+        return appData;
+    }
+}
+
+/**
+ * Fallback data for demo/testing when API is not configured
+ */
+function getFallbackData() {
+    return {
+        menu: {
+            items: [
+                { id: 1, name: 'Crispy Spring Rolls', description: 'Fresh vegetables wrapped in crispy pastry, served with sweet chili sauce', price: 180, category: 'Starters', is_veg: true, is_popular: true, is_bestseller: false, is_new: false, is_active: true },
+                { id: 2, name: 'Chicken Tikka', description: 'Tender chicken marinated in yogurt and spices, grilled to perfection', price: 320, category: 'Starters', is_veg: false, is_popular: true, is_bestseller: true, is_new: false, is_active: true },
+                { id: 3, name: 'Paneer Tikka', description: 'Cottage cheese cubes marinated in tandoori spices', price: 280, category: 'Starters', is_veg: true, is_popular: false, is_bestseller: false, is_new: true, is_active: true },
+                { id: 4, name: 'Butter Chicken', description: 'Creamy tomato-based curry with tender chicken pieces', price: 420, category: 'Main Course', is_veg: false, is_popular: true, is_bestseller: true, is_new: false, is_active: true },
+                { id: 5, name: 'Dal Makhani', description: 'Creamy black lentils slow-cooked with butter and cream', price: 280, category: 'Main Course', is_veg: true, is_popular: true, is_bestseller: false, is_new: false, is_active: true },
+                { id: 6, name: 'Paneer Butter Masala', description: 'Cottage cheese in rich tomato and cream gravy', price: 350, category: 'Main Course', is_veg: true, is_popular: false, is_bestseller: false, is_new: false, is_active: true },
+                { id: 7, name: 'Classic Cheeseburger', description: 'Juicy beef patty with melted cheese, lettuce, tomato, and special sauce', price: 250, category: 'Burgers', is_veg: false, is_popular: true, is_bestseller: true, is_new: false, is_active: true },
+                { id: 8, name: 'Veggie Supreme Burger', description: 'Grilled vegetable patty with avocado and chipotle mayo', price: 220, category: 'Burgers', is_veg: true, is_popular: false, is_bestseller: false, is_new: true, is_active: true },
+                { id: 9, name: 'Margherita Pizza', description: 'Classic tomato sauce, fresh mozzarella, and basil on thin crust', price: 299, category: 'Pizza', is_veg: true, is_popular: true, is_bestseller: false, is_new: false, is_active: true },
+                { id: 10, name: 'Pepperoni Feast', description: 'Loaded with pepperoni, mozzarella, and Italian herbs', price: 450, category: 'Pizza', is_veg: false, is_popular: true, is_bestseller: true, is_new: false, is_active: true },
+                { id: 11, name: 'Veggie Delight Pizza', description: 'Bell peppers, onions, mushrooms, olives, and corn', price: 350, category: 'Pizza', is_veg: true, is_popular: false, is_bestseller: false, is_new: false, is_active: true },
+                { id: 12, name: 'Club Sandwich', description: 'Triple-decker with chicken, bacon, lettuce, tomato, and mayo', price: 280, category: 'Sandwiches', is_veg: false, is_popular: true, is_bestseller: false, is_new: false, is_active: true },
+                { id: 13, name: 'Grilled Veg Sandwich', description: 'Grilled vegetables with pesto and mozzarella on sourdough', price: 200, category: 'Sandwiches', is_veg: true, is_popular: false, is_bestseller: false, is_new: true, is_active: true },
+                { id: 14, name: 'Mango Lassi', description: 'Refreshing yogurt drink blended with ripe mangoes', price: 120, category: 'Beverages', is_veg: true, is_popular: true, is_bestseller: false, is_new: false, is_active: true },
+                { id: 15, name: 'Masala Chai', description: 'Traditional Indian spiced tea with milk', price: 60, category: 'Beverages', is_veg: true, is_popular: true, is_bestseller: true, is_new: false, is_active: true },
+                { id: 16, name: 'Fresh Lime Soda', description: 'Sparkling water with fresh lime juice and mint', price: 100, category: 'Beverages', is_veg: true, is_popular: false, is_bestseller: false, is_new: false, is_active: true },
+                { id: 17, name: 'Gulab Jamun', description: 'Soft milk dumplings soaked in rose-flavored sugar syrup', price: 150, category: 'Desserts', is_veg: true, is_popular: true, is_bestseller: true, is_new: false, is_active: true },
+                { id: 18, name: 'Chocolate Lava Cake', description: 'Warm chocolate cake with a gooey molten center', price: 250, category: 'Desserts', is_veg: true, is_popular: true, is_bestseller: false, is_new: true, is_active: true },
+                { id: 19, name: 'Chef Special Biryani', description: 'Aromatic basmati rice with secret spice blend and your choice of protein', price: 450, category: 'Special Items', is_veg: false, is_popular: true, is_bestseller: true, is_new: false, is_active: true },
+                { id: 20, name: 'Truffle Mushroom Pasta', description: 'Creamy pasta with wild mushrooms and truffle oil', price: 380, category: 'Special Items', is_veg: true, is_popular: false, is_bestseller: false, is_new: true, is_active: true }
+            ]
+        },
+        offers: {
+            active: [
+                { id: 1, title: 'Happy Hour Special', description: 'Get 20% off on all beverages from 3 PM to 6 PM', discount: '20% OFF', start_date: '2024-01-01', end_date: '2025-12-31', is_active: true, is_featured: true, show_on_homepage: true, badge: 'Hot Offer', priority: 10 },
+                { id: 2, title: 'Family Feast Combo', description: '2 Main Course + 2 Starters + 4 Beverages + 2 Desserts', discount: '30% OFF', start_date: '2024-01-01', end_date: '2025-12-31', is_active: true, is_featured: false, show_on_homepage: true, badge: 'Best Deal', priority: 8 },
+                { id: 3, title: 'Weekend Brunch', description: 'Unlimited brunch buffet every Saturday & Sunday', discount: 'Flat ₹999', start_date: '2024-01-01', end_date: '2025-12-31', is_active: true, is_featured: false, show_on_homepage: true, badge: 'Limited Time', priority: 5 },
+                { id: 4, title: 'New Customer Offer', description: 'First order gets 15% off + free dessert', discount: '15% OFF', start_date: '2024-01-01', end_date: '2025-12-31', is_active: true, is_featured: false, show_on_homepage: false, badge: 'New', priority: 3 }
+            ],
+            featured: { id: 1, title: 'Happy Hour Special', description: 'Get 20% off on all beverages from 3 PM to 6 PM', discount: '20% OFF', badge: 'Hot Offer' },
+            count: 4
+        },
+        announcements: {
+            active: [
+                { id: 1, title: 'New Summer Menu Launch', description: 'Check out our refreshing summer specials with seasonal ingredients', type: 'New Dish Available', start_date: '2024-01-01', end_date: '2025-12-31', is_active: true, show_on_homepage: true },
+                { id: 2, title: 'Extended Hours on Weekends', description: 'We are now open until 11 PM on Friday and Saturday', type: 'Announcement', start_date: '2024-01-01', end_date: '2025-12-31', is_active: true, show_on_homepage: true },
+                { id: 3, title: 'Live Music Friday Nights', description: 'Enjoy live acoustic music every Friday from 7 PM', type: 'Event Information', start_date: '2024-01-01', end_date: '2025-12-31', is_active: true, show_on_homepage: false }
+            ],
+            homepage: [
+                { id: 1, title: 'New Summer Menu Launch', description: 'Check out our refreshing summer specials', type: 'New Dish Available' },
+                { id: 2, title: 'Extended Hours on Weekends', description: 'We are now open until 11 PM on Friday and Saturday', type: 'Announcement' }
+            ]
+        },
+        settings: {
+            restaurant_name: 'Savory Bites',
+            tagline: 'Award Winning Restaurant',
+            phone: '+91 12345 67890',
+            whatsapp: '+91 12345 67890',
+            email: 'hello@savorybites.com',
+            address: '123 Food Street, Culinary District, City - 123456',
+            map_embed_url: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.1234567890123!2d77.12345678901234!3d28.123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDA3JzI0LjQiTiA3N8KwMDcnMjQuNCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin',
+            facebook_url: 'https://facebook.com/savorybites',
+            instagram_url: 'https://instagram.com/savorybites',
+            twitter_url: 'https://twitter.com/savorybites',
+            youtube_url: 'https://youtube.com/savorybites',
+            opening_hours_weekday: '10:00 AM - 10:00 PM',
+            opening_hours_weekend: '9:00 AM - 11:00 PM'
+        },
+        categories: [
+            { name: 'Starters', display_order: 1, is_active: true },
+            { name: 'Main Course', display_order: 2, is_active: true },
+            { name: 'Burgers', display_order: 3, is_active: true },
+            { name: 'Pizza', display_order: 4, is_active: true },
+            { name: 'Sandwiches', display_order: 5, is_active: true },
+            { name: 'Beverages', display_order: 6, is_active: true },
+            { name: 'Desserts', display_order: 7, is_active: true },
+            { name: 'Special Items', display_order: 8, is_active: true }
+        ]
+    };
+}
+
+/**
+ * ============================================
+ * RENDER FUNCTIONS - Build UI from data
+ * ============================================
+ */
+
+function renderSettings(settings) {
+    if (!settings) return;
+
+    // Update brand name
+    const brandElements = ['navBrandName', 'footerBrandName'];
+    brandElements.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && settings.restaurant_name) el.textContent = settings.restaurant_name;
+    });
+
+    // Update hero badge
+    const heroBadge = document.getElementById('heroBadgeText');
+    if (heroBadge && settings.tagline) heroBadge.textContent = settings.tagline;
+
+    // Update contact info
+    const contactMappings = {
+        'contactPhone': settings.phone,
+        'contactWhatsApp': settings.whatsapp,
+        'contactEmail': settings.email,
+        'contactAddress': settings.address
+    };
+
+    Object.entries(contactMappings).forEach(([id, value]) => {
+        const el = document.getElementById(id);
+        if (el && value) {
+            if (id === 'contactPhone') {
+                el.href = 'tel:' + value.replace(/\s/g, '');
+                el.textContent = value;
+            } else if (id === 'contactWhatsApp') {
+                el.href = 'https://wa.me/' + value.replace(/[+\s]/g, '');
+                el.textContent = value;
+            } else if (id === 'contactEmail') {
+                el.href = 'mailto:' + value;
+                el.textContent = value;
+            } else {
+                el.textContent = value;
+            }
+        }
+    });
+
+    // Update WhatsApp button
+    const heroWhatsAppBtn = document.getElementById('heroWhatsAppBtn');
+    if (heroWhatsAppBtn && settings.whatsapp) {
+        heroWhatsAppBtn.href = 'https://wa.me/' + settings.whatsapp.replace(/[+\s]/g, '');
+    }
+
+    // Update map
+    const mapEl = document.getElementById('contactMap');
+    if (mapEl && settings.map_embed_url) {
+        mapEl.src = settings.map_embed_url;
+    }
+
+    // Update social links
+    const socialMappings = {
+        'socialFacebook': settings.facebook_url,
+        'socialInstagram': settings.instagram_url,
+        'socialTwitter': settings.twitter_url,
+        'socialYouTube': settings.youtube_url
+    };
+
+    Object.entries(socialMappings).forEach(([id, url]) => {
+        const el = document.getElementById(id);
+        if (el && url) {
+            el.href = url;
+            el.target = '_blank';
+        }
+    });
+
+    // Update opening hours
+    if (settings.opening_hours_weekday || settings.opening_hours_weekend) {
+        const hoursContainer = document.getElementById('contactHours');
+        if (hoursContainer) {
+            hoursContainer.innerHTML = `
+                <div class="hour-row">
+                    <span class="hour-day">Monday - Friday</span>
+                    <span class="hour-time">${settings.opening_hours_weekday || '10:00 AM - 10:00 PM'}</span>
+                </div>
+                <div class="hour-row">
+                    <span class="hour-day">Saturday - Sunday</span>
+                    <span class="hour-time">${settings.opening_hours_weekend || '9:00 AM - 11:00 PM'}</span>
+                </div>
+            `;
+        }
+    }
+
+    // Update footer about
+    const footerAbout = document.getElementById('footerAbout');
+    if (footerAbout && settings.about_text) {
+        footerAbout.textContent = settings.about_text;
+    }
+
+    // Update page title
+    if (settings.restaurant_name) {
+        document.title = settings.restaurant_name + ' - Premium Restaurant & Cafe';
+    }
+}
+
+function renderMenuCategories(categories) {
+    const tabsContainer = document.getElementById('menuTabs');
+    if (!tabsContainer || !categories) return;
+
+    // Keep the "All Items" tab
+    tabsContainer.innerHTML = '<button class="menu-tab active" data-category="all">All Items</button>';
+
+    categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'menu-tab';
+        btn.dataset.category = cat.name;
+        btn.textContent = cat.name;
+        tabsContainer.appendChild(btn);
+    });
+
+    // Add tab click handlers
+    tabsContainer.querySelectorAll('.menu-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabsContainer.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            currentCategory = tab.dataset.category;
+            renderMenuItems(appData.menu?.items || []);
+        });
+    });
+}
+
+function renderMenuItems(items) {
+    const grid = document.getElementById('menuGrid');
+    const errorEl = document.getElementById('menuError');
+
+    if (!grid) return;
+
+    if (!items || items.length === 0) {
+        if (errorEl) errorEl.style.display = 'block';
+        return;
+    }
+
+    if (errorEl) errorEl.style.display = 'none';
+
+    // Filter by category
+    const filteredItems = currentCategory === 'all' 
+        ? items 
+        : items.filter(item => item.category === currentCategory);
+
+    grid.innerHTML = '';
+
+    filteredItems.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'menu-item reveal';
+        card.style.animationDelay = (index * 0.05) + 's';
+
+        // Build badges
+        let badgesHTML = '';
+        if (item.is_veg) {
+            badgesHTML += '<span class="badge badge-veg"><i class="fas fa-leaf"></i> Veg</span>';
+        } else {
+            badgesHTML += '<span class="badge badge-nonveg"><i class="fas fa-drumstick-bite"></i> Non-Veg</span>';
+        }
+        if (item.is_bestseller) badgesHTML += '<span class="badge badge-bestseller"><i class="fas fa-crown"></i> Bestseller</span>';
+        if (item.is_popular) badgesHTML += '<span class="badge badge-popular"><i class="fas fa-fire"></i> Popular</span>';
+        if (item.is_new) badgesHTML += '<span class="badge badge-new"><i class="fas fa-sparkles"></i> New</span>';
+
+        card.innerHTML = `
+            <div class="menu-item-header">
+                <h3 class="menu-item-name">${item.name}</h3>
+            </div>
+            <div class="menu-item-badges">${badgesHTML}</div>
+            <p class="menu-item-desc">${item.description}</p>
+            <div class="menu-item-footer">
+                <div class="menu-item-price">
+                    <span class="currency">₹</span>${item.price}
+                </div>
+                <div class="menu-item-actions">
+                    <button class="menu-btn menu-btn-info" title="View Details" onclick="showItemDetails(${item.id})">
+                        <i class="fas fa-info"></i>
+                    </button>
+                    <a href="https://wa.me/${appData?.settings?.whatsapp?.replace(/[+\s]/g, '') || '911234567890'}?text=Hi, I would like to order: ${encodeURIComponent(item.name)}" 
+                       class="menu-btn menu-btn-add" title="Order on WhatsApp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+
+    // Trigger reveal animation
+    setTimeout(() => observeElements(), 100);
+}
+
+function renderOffers(offers) {
+    const grid = document.getElementById('offersGrid');
+    const errorEl = document.getElementById('offersError');
+
+    if (!grid) return;
+
+    if (!offers || offers.length === 0) {
+        if (errorEl) errorEl.style.display = 'block';
+        return;
+    }
+
+    if (errorEl) errorEl.style.display = 'none';
+
+    grid.innerHTML = '';
+
+    offers.forEach((offer, index) => {
+        const card = document.createElement('div');
+        card.className = `offer-card reveal ${offer.is_featured ? 'featured' : ''}`;
+        card.style.animationDelay = (index * 0.1) + 's';
+
+        let badgeHTML = '';
+        if (offer.badge) {
+            const badgeClass = offer.badge.toLowerCase().replace(/\s/g, '');
+            badgeHTML = `<span class="badge badge-${badgeClass}"><i class="fas fa-tag"></i> ${offer.badge}</span>`;
+        }
+
+        card.innerHTML = `
+            <div class="offer-header">
+                <div class="offer-badges">${badgeHTML}</div>
+                <h3 class="offer-title">${offer.title}</h3>
+                <p class="offer-desc">${offer.description}</p>
+            </div>
+            <div class="offer-body">
+                <div class="offer-details">
+                    <div class="offer-detail"><i class="fas fa-tag"></i> ${offer.discount || 'Special Price'}</div>
+                    ${offer.valid_till ? `<div class="offer-detail"><i class="fas fa-clock"></i> Valid until ${offer.valid_till}</div>` : ''}
+                    ${offer.terms ? `<div class="offer-detail"><i class="fas fa-info-circle"></i> ${offer.terms}</div>` : ''}
+                </div>
+            </div>
+            <div class="offer-footer">
+                <div class="offer-price">
+                    ${offer.price ? `<span class="old-price">₹${offer.old_price}</span>₹${offer.price}` : offer.discount || 'Special'}
+                </div>
+                <a href="https://wa.me/${appData?.settings?.whatsapp?.replace(/[+\s]/g, '') || '911234567890'}?text=Hi, I am interested in: ${encodeURIComponent(offer.title)}" 
+                   class="offer-btn" target="_blank">Claim Offer</a>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+
+    setTimeout(() => observeElements(), 100);
+}
+
+function renderAnnouncements(announcements) {
+    const grid = document.getElementById('announcementsGrid');
+    const errorEl = document.getElementById('announcementsError');
+
+    if (!grid) return;
+
+    if (!announcements || announcements.length === 0) {
+        if (errorEl) errorEl.style.display = 'block';
+        return;
+    }
+
+    if (errorEl) errorEl.style.display = 'none';
+
+    grid.innerHTML = '';
+
+    const typeIcons = {
+        'Today\'s Special': 'fa-star',
+        'New Dish Available': 'fa-utensils',
+        'Happy Hours': 'fa-clock',
+        'Holiday Notice': 'fa-calendar',
+        'Event Information': 'fa-calendar-star',
+        'Announcement': 'fa-bullhorn'
+    };
+
+    announcements.forEach((ann, index) => {
+        const card = document.createElement('div');
+        card.className = 'announcement-card reveal';
+        card.style.animationDelay = (index * 0.08) + 's';
+
+        const iconClass = typeIcons[ann.type] || 'fa-bullhorn';
+
+        card.innerHTML = `
+            <div class="announcement-type">
+                <i class="fas ${iconClass}"></i>
+                ${ann.type || 'Announcement'}
+            </div>
+            <h3 class="announcement-title">${ann.title}</h3>
+            <p class="announcement-desc">${ann.description}</p>
+            <div class="announcement-date">
+                <i class="fas fa-calendar-alt"></i>
+                ${ann.date || 'Recently posted'}
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+
+    setTimeout(() => observeElements(), 100);
+}
+
+function renderLiveOfferBanner(offer, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container || !offer) {
+        if (container) container.style.display = 'none';
+        return;
+    }
+
+    container.style.display = 'flex';
+    container.className = 'live-offer-banner';
+    container.innerHTML = `
+        <div class="live-offer-content">
+            <div class="live-offer-icon"><i class="fas fa-fire"></i></div>
+            <div class="live-offer-text">
+                <strong>${offer.title}</strong> — ${offer.description}
+                <span>${offer.discount || ''}</span>
+            </div>
+        </div>
+        <a href="https://wa.me/${appData?.settings?.whatsapp?.replace(/[+\s]/g, '') || '911234567890'}?text=Hi, I am interested in: ${encodeURIComponent(offer.title)}" 
+           class="live-offer-btn" target="_blank">Claim Now</a>
+    `;
+}
+
+/**
+ * ============================================
+ * UI INTERACTIONS
+ * ============================================
+ */
+
+function showItemDetails(itemId) {
+    const item = appData?.menu?.items?.find(i => i.id === itemId);
+    if (!item) return;
+
+    // Create modal
+    const modal = document.createElement('div');
+    modal.style.cssText = `
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8); z-index: 10000;
+        display: flex; align-items: center; justify-content: center;
+        padding: 20px; backdrop-filter: blur(10px);
+    `;
+
+    modal.innerHTML = `
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; max-width: 400px; width: 100%; position: relative;">
+            <button onclick="this.closest('.item-detail-modal').remove()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 10px;">${item.name}</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6;">${item.description}</p>
+            <div style="display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;">
+                ${item.is_veg ? '<span class="badge badge-veg"><i class="fas fa-leaf"></i> Veg</span>' : '<span class="badge badge-nonveg"><i class="fas fa-drumstick-bite"></i> Non-Veg</span>'}
+                ${item.is_bestseller ? '<span class="badge badge-bestseller"><i class="fas fa-crown"></i> Bestseller</span>' : ''}
+                ${item.is_popular ? '<span class="badge badge-popular"><i class="fas fa-fire"></i> Popular</span>' : ''}
+                ${item.is_new ? '<span class="badge badge-new"><i class="fas fa-sparkles"></i> New</span>' : ''}
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--primary);">
+                    <span style="font-size: 1rem;">₹</span>${item.price}
+                </div>
+                <a href="https://wa.me/${appData?.settings?.whatsapp?.replace(/[+\s]/g, '') || '911234567890'}?text=Hi, I would like to order: ${encodeURIComponent(item.name)}" 
+                   class="btn btn-primary" target="_blank" style="padding: 10px 20px;">
+                    <i class="fab fa-whatsapp"></i> Order
+                </a>
+            </div>
+        </div>
+    `;
+
+    modal.className = 'item-detail-modal';
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.remove();
+    });
+
+    document.body.appendChild(modal);
+}
+
+/**
+ * ============================================
+ * SCROLL & NAVIGATION
+ * ============================================
+ */
+
+function initScrollEffects() {
+    const navbar = document.getElementById('navbar');
+    const scrollTop = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+        // Navbar background
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        // Scroll to top button
+        if (window.scrollY > 500) {
+            scrollTop.classList.add('visible');
+        } else {
+            scrollTop.classList.remove('visible');
+        }
+
+        // Active nav link
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Scroll to top
+    scrollTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+function initMobileMenu() {
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const overlay = document.getElementById('mobileOverlay');
+
+    function openMenu() {
+        mobileNav.classList.add('open');
+        overlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        mobileNav.classList.remove('open');
+        overlay.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', openMenu);
+    overlay.addEventListener('click', closeMenu);
+
+    mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+}
+
+/**
+ * ============================================
+ * INTERSECTION OBSERVER - Scroll Animations
+ * ============================================
+ */
+
+function observeElements() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+    });
+}
+
+/**
+ * ============================================
+ * AUTO-REFRESH SYSTEM
+ * ============================================
+ * Automatically refreshes data every 5 minutes
+ * to catch updates from Google Sheets
+ */
+
+function startAutoRefresh() {
+    // Refresh every 5 minutes
+    setInterval(async () => {
+        console.log('Auto-refreshing data from Google Sheets...');
+        const data = await fetchData();
+        if (data) {
+            renderAll(data);
+        }
+    }, CONFIG.CACHE_DURATION);
+
+    // Also refresh when tab becomes visible again
+    document.addEventListener('visibilitychange', async () => {
+        if (document.visibilityState === 'visible') {
+            const data = await fetchData();
+            if (data) {
+                renderAll(data);
+            }
+        }
+    });
+}
+
+/**
+ * ============================================
+ * MAIN RENDER FUNCTION
+ * ============================================
+ */
+
+function renderAll(data) {
+    if (!data) return;
+
+    // Render settings
+    renderSettings(data.settings);
+
+    // Render categories and menu
+    renderMenuCategories(data.categories);
+    renderMenuItems(data.menu?.items || []);
+
+    // Render offers
+    renderOffers(data.offers?.active || []);
+
+    // Render live offer banners
+    if (data.offers?.featured) {
+        renderLiveOfferBanner(data.offers.featured, 'liveOfferBanner');
+        renderLiveOfferBanner(data.offers.featured, 'menuOfferBanner');
+        renderLiveOfferBanner(data.offers.featured, 'offersBanner');
+    }
+
+    // Render announcements
+    renderAnnouncements(data.announcements?.active || []);
+}
+
+/**
+ * ============================================
+ * INITIALIZATION
+ * ============================================
+ */
+
+async function init() {
+    // Initialize UI interactions
+    initScrollEffects();
+    initMobileMenu();
+
+    // Fetch and render data
+    const data = await fetchData();
+    if (data) {
+        renderAll(data);
+    }
+
+    // Start auto-refresh
+    startAutoRefresh();
+
+    // Initial reveal animation
+    observeElements();
+}
+
+// Start the app when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
+
+    </script>
+</body>
+</html>
